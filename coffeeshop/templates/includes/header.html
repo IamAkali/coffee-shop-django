@@ -1,0 +1,24 @@
+<header>
+
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #945b22">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{% url 'coffee:index' %}">
+        <span style="color: white;">CoffeeShop</span>
+      </a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="nav nav-pills">
+          <li class="nav-item">
+           <a class="nav-link" aria-current="page" href="{% url 'coffee:category' %}" style="color: white">Категория</a>
+          </li>
+          <li class="nav-item">
+           <a class="nav-link" href="{% url 'coffee:all_dishes' %}" style="color: white">Меню</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'coffee:about' %}" style="color: white">О Нас</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+</header>

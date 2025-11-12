@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load thumbnail %}  <!--загружаем картники-->
+{% block title %} Все блюда {% endblock %}
+{% block content %}
+<h1>Наши блюда</h1>
+<div class="row row-clos-1 row-cols-md-4 g-4">
+{% for dish in dishes %}
+  <div class="container py-5" style="margin:auto">
+    <div class="col">
+      <div class="card h-100">
+        {% thumbnail dish.image "300x300" crop="center" unscale=True as img %}
+        <img src="{{img.url}}" class="card-img my-2">
+        {% endthumbnail %}
+        <div class="card-body">
+          <a href="{% url 'coffee:dish_detail' dish.id %}" class="link-dark"><h5 class="card-tite">{{ dish.name }}</h5></a>
+        </div>
+        <div class="card-footer">
+          <p style="text-align:center">{{dish.price}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

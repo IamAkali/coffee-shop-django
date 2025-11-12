@@ -1,0 +1,35 @@
+h1 {
+    color: black;
+}
+
+
+.white_link {
+    color: #white;
+}
+
+.coffee_card {
+    background-color: #fad591;
+    width: 260px;
+    height: 400px;
+    margin: 10px;
+    border-radius: 10px;
+
+}
+
+.coffee_image{
+   width: 250px;
+   height: 200px;
+   background-color: white;
+   item_align: center;
+   margin: auto;
+   margin-top: 25px;
+}
+
+.coffee_text {
+    color:white;
+    text-align: center;
+}
+
+footer {
+    background-color: black;
+}

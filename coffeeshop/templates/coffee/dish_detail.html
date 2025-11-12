@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load thumbnail %}
+{% block title %} {{dish.name}} {% endblock %}
+{% block content %}
+<div class="container">
+  <h1>{{dish.name}}</h1>
+  <div class="row">
+    <div class="col">
+      {% thumbnail dish.image "1100x600" as img %}
+      <img src="{{img.url}}">
+      {% endthumbnail %}
+    </div>
+    <div class="col">
+      <p>{{dish.description}}</p>
+      <ul>
+        <li>Цена: {{dish.price}}</li>
+        <li>{% if dish.unit == 'мл'%}Объем{%else%}Вес{% endif %}: {{dish.weight}} {{dish.unit}}</li>
+        <li>Категория {{dish.category}}</li>
+        <li>
+          Ингериенты:
+          <ul>
+            {% for ingr in dish.ingredient.all %}
+            <li>{{ingr.name}}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
